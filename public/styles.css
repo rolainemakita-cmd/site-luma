@@ -172,6 +172,7 @@ h1 em, h2 em, .devise em {
 .faits strong { display: block; font-size: 1.35rem; }
 .faits span { font-size: .85rem; color: var(--brun); }
 .dimanche .bouton { margin-top: 1.4rem; }
+.dimanche-tenue { margin-top: .8rem; }
 .dimanche-photo img, .rolaine-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 18px 40px rgba(60, 30, 20, .25); }
 
 /* 5. Qui je suis */
