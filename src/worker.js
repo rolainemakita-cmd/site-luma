@@ -1,7 +1,7 @@
 // Worker du site Lumâ.
 // Les fichiers de public/ sont servis directement par Cloudflare, sans passer par ce script.
-// N'arrivent ici que les pages (voir run_worker_first dans wrangler.jsonc), le formulaire (/demande)
-// et les adresses /video/...
+// N'arrivent ici que les pages (voir run_worker_first dans wrangler.jsonc), le formulaire (/demande),
+// les adresses courtes (/31-janvier, voir COURTES) et les adresses /video/...
 // - une page demandée en http:// ou sur www. est renvoyée vers https://lumamouvement.com
 //   (sinon les navigateurs affichent « Non sécurisé ») ;
 // - le formulaire « Réserver » est envoyé par e-mail à la boîte de Lumâ (Email Routing de Cloudflare,
@@ -11,6 +11,15 @@
 import { EmailMessage } from "cloudflare:email";
 
 const BOITE = "atelier.mouvement.luma@gmail.com";
+
+// Les adresses courtes, pour la bio Instagram, les stories et les messages (ex. : lumamouvement.com/31-janvier).
+// Redirection 302 (temporaire) et non 301 : les téléphones ne la gardent pas en mémoire, on peut donc
+// changer la destination sans changer l'adresse. Chaque adresse doit aussi figurer dans run_worker_first (wrangler.jsonc).
+const COURTES = {
+  // Le Dimanche Lumâ du 31/01/2027 : le lien à 35 € (avant-première, 4 places). Quand il est complet,
+  // le remplacer par le lien à 40 € : https://book.stripe.com/aFacMYcsU9IiabdgbCf3a00
+  "/31-janvier": "https://book.stripe.com/4gM28kcsUdYy3MP0cEf3a01",
+};
 
 // Un texte UTF-8 en base64
 const base64 = (texte) => {
@@ -77,6 +86,9 @@ export default {
       url.hostname = url.hostname.replace(/^www\./, "");
       return Response.redirect(url.toString(), 301);
     }
+
+    const courte = COURTES[url.pathname.replace(/\/+$/, "").toLowerCase()];
+    if (courte) return Response.redirect(courte, 302);
 
     if (url.pathname === "/demande") return demande(requete, env);
 
