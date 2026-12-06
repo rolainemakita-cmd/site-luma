@@ -170,6 +170,7 @@ h1 em, h2 em, .semi-prive h3 em, .devise em {
 .semi-prive h3 { font-size: 1.6rem; margin: .5rem 0 .8rem; }
 .semi-prive p:not(.semi-prive-date) { max-width: 46rem; }
 .semi-prive .bouton { margin-top: 1.4rem; }
+.semi-prive-apres { margin-top: 4rem; } /* le 9/01, bien séparé du Dimanche juste au-dessus (6/12) */
 
 /* 2. Le Dimanche Lumâ */
 .dimanche { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
