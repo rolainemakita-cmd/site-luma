@@ -1,7 +1,7 @@
 // Worker du site Lumâ.
 // Les fichiers de public/ sont servis directement par Cloudflare, sans passer par ce script.
 // N'arrivent ici que les pages (voir run_worker_first dans wrangler.jsonc), le formulaire (/demande),
-// les adresses courtes (/31-janvier, voir COURTES) et les adresses /video/...
+// les adresses courtes (/31-janvier, /dimanche, voir COURTES) et les adresses /video/...
 // - une page demandée en http:// ou sur www. est renvoyée vers https://lumamouvement.com
 //   (sinon les navigateurs affichent « Non sécurisé ») ;
 // - le formulaire « Réserver » est envoyé par e-mail à la boîte de Lumâ (Email Routing de Cloudflare,
@@ -19,6 +19,9 @@ const COURTES = {
   // Le Dimanche Lumâ du 31/01/2027 : le lien à 35 € (avant-première, 4 places). Quand il est complet,
   // le remplacer par le lien à 40 € : https://book.stripe.com/aFacMYcsU9IiabdgbCf3a00
   "/31-janvier": "https://book.stripe.com/4gM28kcsUdYy3MP0cEf3a01",
+  // La rubrique du Dimanche Lumâ sur le site (le programme, puis le bouton pour réserver). Pour les légendes :
+  // l'adresse s'écrit sans « # », qu'Instagram pourrait lire comme un hashtag (6/12/2026, demande de Rolaine).
+  "/dimanche": "https://lumamouvement.com/#dimanche",
 };
 
 // Un texte UTF-8 en base64

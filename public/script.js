@@ -210,10 +210,15 @@ new IntersectionObserver(([e]) => {
 }).observe(formulaire);
 // Le parcours se choisit pour le coaching, seule ou entre amies : le champ n'apparaît que pour lui.
 const parcours = formulaire.elements.parcours;
+const disponibilites = formulaire.elements.date;
 const montrerParcours = () => {
   const coaching = formulaire.elements.projet.value.startsWith("Le coaching");
   parcours.closest("label").hidden = !coaching;
   parcours.disabled = !coaching;
+  // Le semi-privé a sa date : pas besoin de demander les disponibilités.
+  const semiPrive = formulaire.elements.projet.value.startsWith("Le semi-privé");
+  disponibilites.closest("label").hidden = semiPrive;
+  disponibilites.disabled = semiPrive;
 };
 formulaire.elements.projet.addEventListener("change", montrerParcours);
 montrerParcours();

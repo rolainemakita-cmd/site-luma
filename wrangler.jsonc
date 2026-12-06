@@ -8,7 +8,7 @@
   "name": "site-luma",
   "main": "src/worker.js",
   "compatibility_date": "2026-09-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html", "/mentions-legales", "/mentions-legales.html", "/demande", "/31-janvier"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html", "/mentions-legales", "/mentions-legales.html", "/demande", "/31-janvier", "/dimanche"] },
   "send_email": [{ "name": "COURRIER", "destination_address": "atelier.mouvement.luma@gmail.com" }],
   "routes": [
     { "pattern": "lumamouvement.com", "custom_domain": true },
