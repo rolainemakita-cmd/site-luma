@@ -16,9 +16,9 @@ const BOITE = "atelier.mouvement.luma@gmail.com";
 // Redirection 302 (temporaire) et non 301 : les téléphones ne la gardent pas en mémoire, on peut donc
 // changer la destination sans changer l'adresse. Chaque adresse doit aussi figurer dans run_worker_first (wrangler.jsonc).
 const COURTES = {
-  // Le Dimanche Lumâ du 31/01/2027 : le lien à 35 € (avant-première, 4 places). Quand il est complet,
-  // le remplacer par le lien à 40 € : https://book.stripe.com/aFacMYcsU9IiabdgbCf3a00
-  "/31-janvier": "https://book.stripe.com/4gM28kcsUdYy3MP0cEf3a01",
+  // Le Dimanche Lumâ du 31/01/2027 : le lien à 40 €. L'avant-première à 35 € (4 places) est complète
+  // depuis le 31/12/2026, son lien s'est fermé tout seul : https://book.stripe.com/4gM28kcsUdYy3MP0cEf3a01
+  "/31-janvier": "https://book.stripe.com/aFacMYcsU9IiabdgbCf3a00",
   // La rubrique du Dimanche Lumâ sur le site (le programme, puis le bouton pour réserver). Pour les légendes :
   // l'adresse s'écrit sans « # », qu'Instagram pourrait lire comme un hashtag (6/12/2026, demande de Rolaine).
   "/dimanche": "https://lumamouvement.com/#dimanche",
